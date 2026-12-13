@@ -1,0 +1,407 @@
+{
+  "nodes": [
+    {
+      "id": "0e506128b457b782",
+      "type": "group",
+      "x": -24,
+      "y": 510,
+      "width": 458,
+      "height": 700,
+      "label": "01   绿联 NAS   /   文件与项目",
+      "color": "#268577"
+    },
+    {
+      "id": "29c3ca3be487a8ca",
+      "type": "group",
+      "x": 576,
+      "y": 510,
+      "width": 458,
+      "height": 700,
+      "label": "02   Mac mini   /   推理与任务",
+      "color": "#8764BD"
+    },
+    {
+      "id": "6e018d32a0b01fa4",
+      "type": "group",
+      "x": 1176,
+      "y": 510,
+      "width": 458,
+      "height": 700,
+      "label": "03   树莓派   /   家庭控制与接入",
+      "color": "#C38529"
+    },
+    {
+      "id": "f1b2de12a5251ce8",
+      "type": "group",
+      "x": 1776,
+      "y": 510,
+      "width": 458,
+      "height": 700,
+      "label": "04   家居终端与路由容器",
+      "color": "#61718B"
+    },
+    {
+      "id": "3582e901a9cc3a0c",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 410,
+      "height": 164,
+      "color": "#467DB2",
+      "text": "**家庭网络拓扑**   ·   [[家庭系统|返回首页]]\n\n家中电脑、手机与平板\n点击卡片内的笔记名查看部署。"
+    },
+    {
+      "id": "cee13d9a115c0dec",
+      "type": "text",
+      "x": 600,
+      "y": 0,
+      "width": 410,
+      "height": 164,
+      "color": "#467DB2",
+      "text": "**家庭局域网**\n\n`192.168.50.0/24`\n实线表示连接，箭头表示请求方向。"
+    },
+    {
+      "id": "6e1aa66d88b80bff",
+      "type": "text",
+      "x": 1200,
+      "y": 0,
+      "width": 410,
+      "height": 164,
+      "color": "#467DB2",
+      "text": "**[[华硕路由器]]**   ·   默认网关\n\n`192.168.50.1`\n[管理页](http://192.168.50.1/)   ·   向上游转发"
+    },
+    {
+      "id": "f099d55496d6def7",
+      "type": "text",
+      "x": 1800,
+      "y": 0,
+      "width": 410,
+      "height": 164,
+      "color": "#61718B",
+      "text": "**外出时的手机或电脑**\n\n连接已授权的 Tailscale 网络\n经树莓派访问家庭子网。"
+    },
+    {
+      "id": "40e6a82b0af34549",
+      "type": "text",
+      "x": 0,
+      "y": 253,
+      "width": 410,
+      "height": 180,
+      "color": "#268577",
+      "text": "**[[绿联 NAS]]**   ·   DXP4800-Zero\n\n`192.168.50.2`   ·   [UGOS](http://192.168.50.2:9999/)\nDocker Compose 与 UGOS 应用\n项目数据、附件、下载文件和 SMB 共享"
+    },
+    {
+      "id": "2687a8c0ce3a5c32",
+      "type": "text",
+      "x": 600,
+      "y": 253,
+      "width": 410,
+      "height": 180,
+      "color": "#8764BD",
+      "text": "**[[Mac mini]]**   ·   M4 / 32 GB\n\n`192.168.50.197`   ·   en0\n本机模型由 launchd 管理\n通过 SMB 访问 NAS 的 docker 共享"
+    },
+    {
+      "id": "54afc7b39d94ad20",
+      "type": "text",
+      "x": 1200,
+      "y": 253,
+      "width": 410,
+      "height": 180,
+      "color": "#C38529",
+      "text": "**[[树莓派]]**   ·   rasp-hq\n\n`192.168.50.196`\n8 个容器，另有宿主机服务 tailscaled\n接收 Mac 建立的 SSH 反向隧道"
+    },
+    {
+      "id": "f4a62f8f8d43b4cc",
+      "type": "text",
+      "x": 1800,
+      "y": 253,
+      "width": 410,
+      "height": 180,
+      "color": "#61718B",
+      "text": "**[[Tailscale]]**   ·   远程接入\n\n运行在树莓派的宿主系统\n发布 `192.168.50.0/24` 子网路由\n[连接后访问家中控制台](http://192.168.50.196:8123/)"
+    },
+    {
+      "id": "17c414a3ad506de5",
+      "type": "text",
+      "x": 0,
+      "y": 534,
+      "width": 410,
+      "height": 180,
+      "color": "#268577",
+      "text": "**共享 Nginx**   ·   HTTPS 443\n\n[[Penpot]]   ·   [penpot.local](https://penpot.local/)\n[[Multica]]   ·   [multica.local](https://multica.local/)\n两套服务按域名分流，数据各自保存。"
+    },
+    {
+      "id": "2643a47c5026bdcb",
+      "type": "text",
+      "x": 600,
+      "y": 534,
+      "width": 410,
+      "height": 180,
+      "color": "#8764BD",
+      "text": "**[[Multica#执行节点|Codex 执行节点]]**\n\n`multica-runner` 专用账号\n主动连接 NAS 看板\n领取任务，在 Mac 执行并回传结果。"
+    },
+    {
+      "id": "ebef6ade27e94961",
+      "type": "text",
+      "x": 1200,
+      "y": 534,
+      "width": 410,
+      "height": 180,
+      "color": "#C38529",
+      "text": "**[[Home Assistant]]**   ·   [8123](http://192.168.50.196:8123/)\n\n接收终端语音和设备状态\n决定调用本地意图或模型\n执行设备操作并返回结果。"
+    },
+    {
+      "id": "40ae96c0298e7bf4",
+      "type": "text",
+      "x": 1800,
+      "y": 534,
+      "width": 410,
+      "height": 180,
+      "color": "#61718B",
+      "text": "**[[家居终端|Atom VoiceS3R]]**\n\n`192.168.50.212`   ·   ESPHome 6053\n麦克风收音，扬声器播放\n[[家庭语音服务|查看语音往返流程]]"
+    },
+    {
+      "id": "2513cf6278374525",
+      "type": "text",
+      "x": 0,
+      "y": 765,
+      "width": 410,
+      "height": 180,
+      "color": "#268577",
+      "text": "**[[Forgejo]]**   ·   Git 托管\n\n[浏览代码](http://192.168.50.2:3000/)   ·   HTTP 3000\n仓库 SSH 端口 2222\n使用独立入口。"
+    },
+    {
+      "id": "ae516da104ac10fe",
+      "type": "text",
+      "x": 600,
+      "y": 765,
+      "width": 410,
+      "height": 180,
+      "color": "#8764BD",
+      "text": "**[[本地语言模型]]**   ·   oMLX\n\nQwen3.5-9B-MLX-4bit\n兼容桥 `11435` → API `8000`\n[Mac 本机健康检查](http://127.0.0.1:8000/health)"
+    },
+    {
+      "id": "47a4c6b6f2d96340",
+      "type": "text",
+      "x": 1200,
+      "y": 765,
+      "width": 410,
+      "height": 180,
+      "color": "#C38529",
+      "text": "**[[家庭语音服务#隧道端口|语音与模型请求]]**\n\n树莓派向本机回环端口发起调用\n问答 `11435`   ·   合成 `10250`\n识别 `10311` 与 `10312`"
+    },
+    {
+      "id": "e516fc621b5661b2",
+      "type": "text",
+      "x": 1800,
+      "y": 765,
+      "width": 410,
+      "height": 180,
+      "color": "#61718B",
+      "text": "**[[家居终端|智能设备]]**   ·   [设备列表](http://192.168.50.196:8123/config/devices/dashboard)\n\nXiaomi Home 登记 61 条\nDreame 登记 1 条\n涵盖照明、感知、家电和清洁等。"
+    },
+    {
+      "id": "94d57431e1cb70e6",
+      "type": "text",
+      "x": 0,
+      "y": 1005,
+      "width": 410,
+      "height": 180,
+      "color": "#268577",
+      "text": "**下载到 NAS**\n\n[[qBittorrent]]   ·   [8888](http://192.168.50.2:8888/)\n[[Firefox]]   ·   [5888](http://192.168.50.2:5888/)\n共用 `/home/zero/software`"
+    },
+    {
+      "id": "e610fc7d1738618c",
+      "type": "text",
+      "x": 600,
+      "y": 1005,
+      "width": 410,
+      "height": 180,
+      "color": "#8764BD",
+      "text": "**[[家庭语音服务|识别与合成]]**\n\nSenseVoice 快速识别，Nano 复核\nQwen3-TTS 合成，混读或故障时用 Edge\n[Mac 本机合成状态](http://127.0.0.1:10451/health)"
+    },
+    {
+      "id": "12efdc249131e452",
+      "type": "text",
+      "x": 1200,
+      "y": 1005,
+      "width": 410,
+      "height": 180,
+      "color": "#C38529",
+      "text": "**其他应用与外置盘**\n\n[[OpenClaw]]   ·   [18789](http://192.168.50.196:18789/)\n[[Transmission]]   ·   [9091](http://192.168.50.196:9091/transmission/web/)\n下载至 `/home/zero/share/downloads`"
+    },
+    {
+      "id": "31e12d53d2aba81e",
+      "type": "text",
+      "x": 1800,
+      "y": 1005,
+      "width": 410,
+      "height": 180,
+      "color": "#61718B",
+      "text": "**[[ImmortalWrt]]**   ·   [192.168.50.4](http://192.168.50.4/)\n\n树莓派上的 macvlan 容器\n使用自己的局域网地址\n三台主机的默认网关均为 .1。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "1b810d40258ba535",
+      "fromNode": "3582e901a9cc3a0c",
+      "fromSide": "right",
+      "toNode": "cee13d9a115c0dec",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#467DB2",
+      "label": "本地访问"
+    },
+    {
+      "id": "485df9599b30d1ab",
+      "fromNode": "cee13d9a115c0dec",
+      "fromSide": "right",
+      "toNode": "6e1aa66d88b80bff",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#467DB2",
+      "label": "默认路由"
+    },
+    {
+      "id": "35e3663d5e4c4d36",
+      "fromNode": "cee13d9a115c0dec",
+      "fromSide": "bottom",
+      "toNode": "40e6a82b0af34549",
+      "toSide": "top",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#467DB2"
+    },
+    {
+      "id": "a5ca825e554afad7",
+      "fromNode": "cee13d9a115c0dec",
+      "fromSide": "bottom",
+      "toNode": "2687a8c0ce3a5c32",
+      "toSide": "top",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#467DB2"
+    },
+    {
+      "id": "37a4b9392fbc9248",
+      "fromNode": "cee13d9a115c0dec",
+      "fromSide": "bottom",
+      "toNode": "54afc7b39d94ad20",
+      "toSide": "top",
+      "fromEnd": "none",
+      "toEnd": "none",
+      "color": "#467DB2"
+    },
+    {
+      "id": "47dc23be28be01dc",
+      "fromNode": "f099d55496d6def7",
+      "fromSide": "bottom",
+      "toNode": "f4a62f8f8d43b4cc",
+      "toSide": "top",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#61718B",
+      "label": "授权接入"
+    },
+    {
+      "id": "9a7d4c505a3e9a0e",
+      "fromNode": "f4a62f8f8d43b4cc",
+      "fromSide": "left",
+      "toNode": "54afc7b39d94ad20",
+      "toSide": "right",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#61718B",
+      "label": "子网转发"
+    },
+    {
+      "id": "69b4630ddfed52b8",
+      "fromNode": "2687a8c0ce3a5c32",
+      "fromSide": "left",
+      "toNode": "40e6a82b0af34549",
+      "toSide": "right",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#268577",
+      "label": "SMB"
+    },
+    {
+      "id": "ae5bd00fb9665a78",
+      "fromNode": "2687a8c0ce3a5c32",
+      "fromSide": "right",
+      "toNode": "54afc7b39d94ad20",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#8764BD",
+      "label": "SSH 22 建连"
+    },
+    {
+      "id": "3b9f93d7e8edf84e",
+      "fromNode": "2643a47c5026bdcb",
+      "fromSide": "left",
+      "toNode": "17c414a3ad506de5",
+      "toSide": "right",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#8764BD",
+      "label": "HTTPS 443"
+    },
+    {
+      "id": "f3e63b4b10685c10",
+      "fromNode": "ebef6ade27e94961",
+      "fromSide": "right",
+      "toNode": "40ae96c0298e7bf4",
+      "toSide": "left",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "color": "#C38529",
+      "label": "ESPHome"
+    },
+    {
+      "id": "1a93f5c4ae77d0d2",
+      "fromNode": "ebef6ade27e94961",
+      "fromSide": "bottom",
+      "toNode": "47a4c6b6f2d96340",
+      "toSide": "top",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#C38529"
+    },
+    {
+      "id": "f744d6f25b0a8aa7",
+      "fromNode": "47a4c6b6f2d96340",
+      "fromSide": "left",
+      "toNode": "ae516da104ac10fe",
+      "toSide": "right",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#C38529",
+      "label": "模型请求"
+    },
+    {
+      "id": "b8ae7a08e94ed776",
+      "fromNode": "47a4c6b6f2d96340",
+      "fromSide": "left",
+      "toNode": "e610fc7d1738618c",
+      "toSide": "right",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "color": "#C38529",
+      "label": "语音请求"
+    },
+    {
+      "id": "f3bb7ff9aced9382",
+      "fromNode": "ebef6ade27e94961",
+      "fromSide": "right",
+      "toNode": "e516fc621b5661b2",
+      "toSide": "left",
+      "fromEnd": "arrow",
+      "toEnd": "arrow",
+      "color": "#C38529",
+      "label": "设备集成"
+    }
+  ]
+}

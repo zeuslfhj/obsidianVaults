@@ -1,11 +1,24 @@
 # qBittorrent
 
-[[家庭系统|返回家庭系统]] · [打开 qBittorrent Web UI](http://192.168.50.2:8888/)
+[[家庭系统]] › [[绿联 NAS]] · [打开下载列表](http://192.168.50.2:8888/) · [UGOS 管理](http://192.168.50.2:9999/)
 
-NAS 上的 BT 下载工具。2026-12-13 NAS 本机 Web UI 返回 HTTP 200，且观察到 `qbittorrent-nox` 进程；其他设备连接待复测。
+**文件位置**　NAS 的 `/home/zero/software`，与 [[Firefox]] 共用下载目录。要写入树莓派的外置盘，使用 [[Transmission]]。
 
 ## 部署
 
-- 绿联 NAS 的 UGOS 应用包 `/volume1/@appstore/com.ugreen.docker.qbittorrent/`，Compose 文件为该目录下的 `docker-compose.yaml`，镜像 `ugreen/qbittorrent:v1`。
-- 使用 host 网络，Web UI TCP 8888，BT 端口 6888；重启策略 `always`。相对配置目录 `./config` 映射到 `/config`；下载目录 `/home/zero/software` 映射到 `/downloads`。
-- 从 UGOS 应用管理入口维护现有应用；变更或恢复前先备份配置及下载目录，并核对实际挂载和权限。NAS 普通 SSH 账号不能直接访问 Docker，容器级操作需管理员权限。登录凭据不记录在 Wiki。
+| 项目 | 配置 |
+| --- | --- |
+| 管理方式 | UGOS 应用管理，底层使用 Docker Compose |
+| 应用目录 | `/volume1/@appstore/com.ugreen.docker.qbittorrent/` |
+| 配置与镜像 | `docker-compose.yaml` · `ugreen/qbittorrent:v1` |
+| 网络与重启 | host 网络，Web UI 为 TCP 8888，BT 端口 6888，自动重启 `always` |
+| 应用配置 | 应用目录下 `./config` → `/config` |
+| 下载目录 | `/home/zero/software` → `/downloads` |
+
+## 维护
+
+通过 UGOS 管理现有应用。备份时一同保存应用配置、任务记录和下载目录。移动文件后核对任务使用的容器路径 `/downloads` 与实际挂载，避免重复下载。
+
+## 复核
+
+2026-12-14 从 Mac 和树莓派打开 Web UI 均返回 HTTP 200。2026-12-13 NAS 进程检查发现 `qbittorrent-nox`。本次没有添加下载任务。

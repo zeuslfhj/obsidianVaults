@@ -1,14 +1,30 @@
 # Home Assistant
 
-[[家庭系统|返回家庭系统]] · [打开 Home Assistant](http://192.168.50.196:8123/)
+[[家庭系统]] › [[树莓派]] · [打开控制台](http://192.168.50.196:8123/) · [设备](http://192.168.50.196:8123/config/devices/dashboard) · [语音助手](http://192.168.50.196:8123/config/voice-assistants)
 
-## 用途与状态
-
-家庭设备控制与 Assist 语音入口。2026-12-13 树莓派 Docker 显示容器运行中，NAS 访问首页返回 HTTP 200。Core 镜像为 `ghcr.io/home-assistant/home-assistant:2026.9.4`。
+家庭控制中心负责接收 [[家居终端]] 的状态、执行设备操作，并把 VoiceS3R 的请求交给 [[家庭语音服务]] 和 [[本地语言模型]]。
 
 ## 部署
 
-- 主机：树莓派 `192.168.50.196`，Docker Compose；文件 `/home/zero/homeassistant/compose.yml`。
-- 容器 `homeassistant` 使用 host 网络，监听 TCP 8123，`unless-stopped` 自动重启。配置目录 `/home/zero/homeassistant/config` 映射为容器 `/config`；还挂载本机时间和 D-Bus。
-- 登录树莓派后检查：`cd /home/zero/homeassistant && docker compose ps`。恢复部署应保留完整配置目录与原 Compose 文件，并核对设备、网络及凭据；语音依赖见 [[家庭语音服务]] 和 [[本地语言模型]]。
-- Mac 上相关配置与开发记录：`/Users/zero/Projects/personal/homeassistant`、`/Users/zero/Projects/personal/codexha`。
+| 项目 | 配置 |
+| --- | --- |
+| 主机与入口 | 树莓派 `192.168.50.196:8123`，host 网络 |
+| 启动方式 | Docker Compose，`/home/zero/homeassistant/compose.yml` |
+| 容器与镜像 | `homeassistant` · `ghcr.io/home-assistant/home-assistant:2026.9.4` |
+| 运行参数 | `privileged`，自动重启 `unless-stopped`，停止宽限期 60 秒 |
+| 配置与数据 | `/home/zero/homeassistant/config` → `/config`，另只读挂载系统时间与 D-Bus |
+
+## 维护
+
+在树莓派上检查当前项目。恢复时保留完整的 `config` 目录，包括集成、凭据和设备注册记录。语音组件使用独立的 Compose 文件。
+
+```sh
+cd /home/zero/homeassistant
+docker compose ps
+```
+
+Mac 上的开发资料位于 `/Users/zero/Projects/personal/homeassistant` 和 `/Users/zero/Projects/personal/codexha`。
+
+## 复核
+
+2026-12-14 容器运行中。Mac 访问控制台、设备页和语音设置页均返回 HTTP 200。树莓派已和 VoiceS3R 建立 ESPHome 连接。
