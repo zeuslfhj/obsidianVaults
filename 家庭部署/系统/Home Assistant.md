@@ -32,3 +32,5 @@ Mac 上的开发资料位于 `/Users/zero/Projects/personal/homeassistant` 和 `
 ## 复核
 
 2026-12-14 容器运行中。Mac 访问控制台、设备页和语音设置页均返回 HTTP 200。树莓派已和 VoiceS3R 建立 ESPHome 连接。
+
+2027-01-01 [[2027-01-01 VoiceS3R 外部观测]] 核对了语音请求和聆听状态，已恢复 Hey Betty，地址及服务配置不变。
